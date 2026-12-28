@@ -496,7 +496,7 @@ const mags=[...document.querySelectorAll('.mag')],step=reduced0?0:230,t0=reduced
 let entered=false;
 /* one takeaway: after the tie, a note says what Violet is researching now; Esc, the backdrop, Look around or × close it */
 let newsWanted=false;const news=$('news');
-function showNews(){if(cur>=0||!news)return;news.hidden=false;const nv=news.querySelector('video');if(nv){nv.currentTime=0;const pp=nv.play();pp&&pp.catch(()=>{})}requestAnimationFrame(()=>requestAnimationFrame(()=>news.classList.add('on')));setTimeout(()=>news.querySelector('.go').focus({preventScroll:true}),400)}
+function showNews(){if(cur>=0||!news)return;news.hidden=false;SFX.note();const nv=news.querySelector('video');if(nv){nv.currentTime=0;const pp=nv.play();pp&&pp.catch(()=>{})}requestAnimationFrame(()=>requestAnimationFrame(()=>news.classList.add('on')));setTimeout(()=>news.querySelector('.go').focus({preventScroll:true}),400)}
 function closeNews(){if(!news||news.hidden)return false;news.classList.remove('on');const nv=news.querySelector('video');nv&&nv.pause();setTimeout(()=>{news.hidden=true},reduced0?0:350);return true}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-news]');if(!b)return;e.preventDefault();closePage();setTimeout(showNews,reduced0?0:320)});
 news&&news.addEventListener('click',e=>{if(e.target===news||e.target.closest('.nx,.later')){closeNews();return}
@@ -549,7 +549,7 @@ mags.forEach(m=>{
 /* sound and vibration: sounds are made in the browser (Web Audio), no audio files. Browsers only allow sound after the
    first click or key press, so hover sounds start after that. Vibration works where the browser supports it (Android). */
 const SFX=(()=>{let ctx=null,master=null,on=true,last=0;try{on=localStorage.getItem('vl-sound')!=='off'}catch(e){}
-  const unlock=()=>{if(!on)return;if(!ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ctx=new A()}if(!master){master=ctx.createGain();master.gain.value=.32;const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4200;lp.Q.value=.5;master.connect(lp).connect(ctx.destination)}if(ctx.state==='suspended')ctx.resume()};
+  const unlock=()=>{if(!on)return;if(!ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ctx=new A()}if(!master){master=ctx.createGain();master.gain.value=.55;const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4200;lp.Q.value=.5;master.connect(lp).connect(ctx.destination)}if(ctx.state==='suspended')ctx.resume()};
   ['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}));
   const ready=()=>on&&ctx&&ctx.state==='running';
   const buzz=p=>{if(on&&navigator.vibrate&&!reduced0)try{navigator.vibrate(p)}catch(e){}};
@@ -595,6 +595,13 @@ const SFX=(()=>{let ctx=null,master=null,on=true,last=0;try{on=localStorage.getI
       const src=ctx.createBufferSource(),hp=ctx.createBiquadFilter(),bp=ctx.createBiquadFilter(),g=ctx.createGain();src.buffer=b;
       hp.type='highpass';hp.frequency.value=700;bp.type='bandpass';bp.Q.value=.7;bp.frequency.setValueAtTime(2200,t);bp.frequency.exponentialRampToValueAtTime(1500,t+.6);
       g.gain.value=.13;src.connect(hp).connect(bp).connect(g).connect(master);src.start(t)},
+    /* the privacy note: a paper slip sliding in, then two soft bell notes (Violet asked for a sound when it pops up) */
+    note(){buzz(10);if(!ready())return;const t=ctx.currentTime,sr=ctx.sampleRate,len=Math.floor(sr*.22),b=ctx.createBuffer(1,len,sr),d=b.getChannelData(0);
+      for(let k=0;k<len;k++){const p=k/len;d[k]=(Math.random()*2-1)*Math.min(1,p*10)*Math.pow(1-p,2)}
+      const src=ctx.createBufferSource(),bp=ctx.createBiquadFilter(),g=ctx.createGain();src.buffer=b;bp.type='bandpass';bp.frequency.setValueAtTime(2600,t);bp.frequency.exponentialRampToValueAtTime(1500,t+.2);bp.Q.value=.9;g.gain.value=.22;src.connect(bp).connect(g).connect(master);src.start(t);
+      [[783.99,.16,.16],[1174.66,.13,.3]].forEach(([f,v,dl])=>{const o=ctx.createOscillator(),o2=ctx.createOscillator(),gg=ctx.createGain(),g2=ctx.createGain(),at=t+dl;o.type='sine';o.frequency.value=f;o2.type='sine';o2.frequency.value=f*2.01;
+        gg.gain.setValueAtTime(.0001,at);gg.gain.exponentialRampToValueAtTime(v,at+.008);gg.gain.exponentialRampToValueAtTime(.0001,at+.9);g2.gain.setValueAtTime(.0001,at);g2.gain.exponentialRampToValueAtTime(v*.2,at+.006);g2.gain.exponentialRampToValueAtTime(.0001,at+.35);
+        o.connect(gg).connect(master);o2.connect(g2).connect(master);o.start(at);o2.start(at);o.stop(at+.95);o2.stop(at+.4)})},
     land(i){if(!ready())return;knock(TUNE[i]*.4,.11);snow(.12)}};
 })();
 const sndB=$('snd');/* the label says what a click does (Violet read 'Sound on' as a button to turn it on, and it turned sound off) */
