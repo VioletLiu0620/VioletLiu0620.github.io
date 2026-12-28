@@ -709,8 +709,6 @@ let sm={};
 const smQ=id=>document.getElementById(id);
 function smFit(){const ph=smQ('ph');if(!ph)return;const k=Math.min(ph.clientHeight/852,ph.clientWidth/393);if(k>0){ph.style.setProperty('--k',k.toFixed(4));ph.style.setProperty('--x',((ph.clientWidth-393*k)/2).toFixed(1)+'px')}}
 function smInit(){const ph=smQ('ph');if(!ph)return;clearTimeout(sm.t2);clearInterval(sm.ty);if(sm.ro)sm.ro.disconnect();sm={tab:'today',dark:false,tapped:false,pieces:5};
- /* the frame never scrolls: only each page inside it does, so the tab bar stays put */
- ph.querySelectorAll('.sm').forEach(f=>{f.scrollTop=0;f.onscroll=()=>{if(f.scrollTop)f.scrollTop=0}});
  ph.innerHTML=smHTML();ph.querySelectorAll('[data-lib]').forEach(smLibR);ph.classList.add('fresh');ph.classList.remove('dark');smFit();if(window.ResizeObserver){sm.ro=new ResizeObserver(smFit);sm.ro.observe(ph)}smPieces();smGo('today')}
 function smSet(t){const ph=smQ('ph');if(ph)ph.dataset.screen=t;sm.screen=t}
 function smGo(t){const ph=smQ('ph');if(!ph)return;sm.tab=t;
@@ -736,6 +734,8 @@ function smPieces(){const g=smQ('smGrid');if(!g)return;const order=[0,2,4,6,8,1,
  const n=sm.pieces;smQ('smPc').textContent=`${n} / 9 pieces`;smQ('smPr').textContent=n<9?`${9-n} piece${9-n>1?'s':''} left to fill in.`:'Stamp complete.';
  smQ('smS3n').textContent=`${n} / 9`;const b=smQ('smCollect');b.disabled=n>=9;b.textContent=n>=9?'Collected':'Collect a piece'}
 function smStamp(on){const o=smQ('smOv');o.classList.toggle('on',on);o.setAttribute('aria-hidden',!on);smSet(on?'stamp':sm.tab)}
+/* the phone frame never scrolls: only each page inside it does, so the tab bar stays put */
+document.addEventListener('scroll',e=>{const f=e.target;if(f.classList&&f.classList.contains('sm')&&f.scrollTop)f.scrollTop=0},true);
 document.addEventListener('click',e=>{const ph=smQ('ph');if(!ph||!e.target.closest)return;
  const th=e.target.closest('#smtheme');if(th){sm.dark=!sm.dark;smQ('smApp').classList.toggle('dark',sm.dark);ph.classList.toggle('dark',sm.dark);smGo(sm.tab);return}
  if(!e.target.closest('#ph'))return;
