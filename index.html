@@ -575,7 +575,7 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.c
 
 /* detail page */
 let cur=-1,lastFocus=null;
-function openPage(i){
+function openPage(i){document.querySelectorAll('#panel .flowbig').forEach(b=>b.remove());
   cur=i;const it=ITEMS[i];lastFocus=document.querySelector('.'+it.cls);  /* Safari does not focus a clicked button, so return focus to the icon itself */
   const r=document.querySelector('.'+it.cls).getBoundingClientRect();
   const p=$('panel');$('pgin').innerHTML=it.page();p.setAttribute('aria-label',it.name);$('pgin').scrollTop=0;requestAnimationFrame(fitPage);
@@ -583,7 +583,7 @@ function openPage(i){
   if(it.id==='square-meal')smInit();
   document.body.classList.add('open');history.replaceState(null,'','#'+it.id);$('close').focus();SFX.open();
 }
-function closePage(){if(cur<0)return;SFX.close();document.body.classList.remove('open');cur=-1;history.replaceState(null,'',location.pathname+location.search);if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+function closePage(){if(cur<0)return;SFX.close();document.querySelectorAll('#panel .flowbig').forEach(b=>b.remove());document.body.classList.remove('open');cur=-1;history.replaceState(null,'',location.pathname+location.search);if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 $('close').onclick=closePage;$('scrim').onclick=closePage;$('sheet').onclick=e=>{if(e.target===$('sheet'))closePage()};
 document.addEventListener('keydown',e=>{if(cur<0)return;if(e.key==='Escape'){if(!flowClose())closePage();return}
   if(e.key==='Tab'){const f=[$('close'),...$('panel').querySelectorAll('a[href],button,textarea,video[controls]')].filter(x=>!x.disabled);const a=f[0],z=f[f.length-1];
