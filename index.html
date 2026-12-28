@@ -141,7 +141,7 @@ body.open #close{opacity:1;pointer-events:auto}
 .st-tab{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:12px;color:#1c2a5a}.st-tab caption{text-align:left;font-size:11.5px;color:#5a6690;padding-bottom:4px}
 .st-tab th,.st-tab td{padding:5px 4px;border-bottom:1.5px dashed #b9c3df;text-align:right}.st-tab th:first-child,.st-tab td:first-child{text-align:left;font-weight:700}.st-tab th{font-weight:400;color:#5a6690}
 .sticker .media{margin-top:12px}
-.sticker .media.cm{width:44%;margin-left:auto;margin-right:auto}
+.sticker .mrow{display:flex;gap:8px;align-items:flex-end;margin-top:14px}.sticker .mrow .media{flex:4 1 0;min-width:0;margin-top:0}.sticker .mrow .media.cm{flex:3 1 0}
 .st-head h2{font:800 28px/1 "Space Mono",ui-monospace,monospace}
 .st-body{padding:12px 16px 0}
 .st-rows div{display:grid;grid-template-columns:84px 1fr;gap:8px;padding:6px 0;border-bottom:1.5px dashed #b9c3df;font-size:13.5px;color:#1c2a5a}
@@ -420,7 +420,7 @@ const ITEMS=[
    </div>
    <table class="st-tab"><caption>FallVision · 308 test videos</caption><tr><th></th><th>Precision</th><th>Recall</th><th>F1</th></tr>
     <tr><td>Fall</td><td>0.86</td><td>0.90</td><td>0.88</td></tr><tr><td>No fall</td><td>0.92</td><td>0.89</td><td>0.90</td></tr></table>
-   <div class="media cm" style="aspect-ratio:4/3;background:#fff"><img src="img/fall-cm.webp" width="720" height="540" alt="Confusion matrix on GMDCSA24, 160 videos: 60 of 79 falls caught, 15 false alarms out of 81 everyday activities"></div>
+   <div class="mrow"><div class="media" style="aspect-ratio:16/9"><video src="img/yolo-fall.mp4" poster="img/yolo-fall-poster.webp" width="960" height="540" muted loop playsinline autoplay preload="metadata" aria-label="My own test fall, with the 17 body joints drawn by YOLOv8 pose, at half speed"></video></div><div class="media cm" style="aspect-ratio:4/3;background:#fff"><img src="img/fall-cm.webp" width="720" height="540" alt="Confusion matrix on GMDCSA24, 160 videos: 60 of 79 falls caught, 15 false alarms out of 81 everyday activities"></div></div>
    <p class="st-tag">Personal project, Summer 2026</p>
    <div class="links">${L('https://github.com/VioletLiu0620/fall-detection-multimodal','Code on GitHub')}</div></div></section>
    <section class="sticker"><div class="st-head"><h2>Phone Motion</h2><p>Spots a fall from phone sensors</p></div>
