@@ -116,6 +116,20 @@ body.open #close{opacity:1;pointer-events:auto}
 .media img,.media video{display:block;width:100%;height:auto}
 
 /* chair sticker */
+#news{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(31,29,34,.16);opacity:0;transition:opacity .35s}
+#news[hidden]{display:none}#news.on{opacity:1}
+#news .note{position:relative;width:min(430px,88vw);background:#fffbf2;padding:28px 26px 22px;box-shadow:0 12px 32px rgba(0,0,0,.18);transform:rotate(-1.2deg) translateY(14px) scale(.97);transition:transform .5s cubic-bezier(.2,1.25,.4,1)}
+#news.on .note{transform:rotate(-1.2deg)}
+#news .note::before{content:"";position:absolute;left:50%;top:-12px;width:96px;height:26px;margin-left:-48px;background:#f2c230;filter:url(#waxfill);opacity:.85;transform:rotate(2deg)}
+#news .note::after{content:"";position:absolute;inset:5px;border:2.5px solid #c8302a;border-radius:3px;filter:url(#wax);opacity:.7;pointer-events:none}
+#news .now{margin:0 0 8px;color:#c8302a;font-size:11px;font-weight:700;letter-spacing:1.6px}
+#news h2{margin:0 0 10px;font-size:20px;line-height:1.3;color:var(--ink)}
+#news .nt{margin:0 0 18px;font-size:13.5px;line-height:1.65;color:#3b3836}
+#news .nb{display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:relative;z-index:1}
+#news .go{background:#c8302a;color:#fff;border-radius:999px;padding:9px 16px;font-size:13px}#news .go:hover{background:#a92520}
+#news .later{font-size:13px;color:var(--soft);border-bottom:1.5px solid transparent;padding:2px 0}#news .later:hover{border-color:var(--soft)}
+#news .nx{position:absolute;top:8px;right:10px;width:36px;height:36px;font-size:20px;color:var(--soft);z-index:1}
+.nowstrip{grid-column:1/-1;margin:0;font-size:13px;line-height:1.5;color:#3b3836}.nowstrip b{color:#c8302a;letter-spacing:1.4px;margin-right:8px}
 .stickers{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-items:start;padding:var(--padv) var(--pad)}
 @media (max-width:760px){.stickers{grid-template-columns:1fr}}
 .sticker+.sticker{transform:rotate(.6deg)}
@@ -204,7 +218,7 @@ body.open #close{opacity:1;pointer-events:auto}
 .card a{display:flex;align-items:center;gap:10px;width:max-content;font-size:15px;padding:6px 0;color:#1f5fbf;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}.card a svg{width:18px;height:18px;flex:none}
 .card .sep{height:0;border:0;border-top:1.5px solid rgba(59,56,54,.18);margin:4px 0 14px}
 .card a:hover{color:#0d3f8f}
-@media (max-width:520px){.about{grid-template-columns:1fr;justify-items:center}.card{margin:-30px 0 0;padding:40px 20px 18px}}
+@media (max-width:520px){.about{grid-template-columns:1fr;justify-items:center}.polaroid{width:min(290px,70vw);padding:12px 12px 66px}.polaroid figcaption{left:9%;right:9%;font-size:10.5px;line-height:1.3}.card{margin:-30px 0 0;padding:40px 20px 18px}}
 
 
 .boba-wrap{display:grid;grid-template-columns:minmax(0,470px) auto;justify-content:center;column-gap:64px;align-items:center;min-height:100%;padding:var(--padv) var(--pad)}
@@ -388,6 +402,7 @@ body.open #close{opacity:1;pointer-events:auto}
 <filter id="waxfill"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="9" result="t"/><feColorMatrix in="t" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -1.4 1.15" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="c"/><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="2" result="w"/><feDisplacementMap in="c" in2="w" scale="4"/></filter></svg>
 <div id="scrim"></div>
 <button id="close" aria-label="Close">×</button>
+<div id="news" role="dialog" aria-modal="true" aria-labelledby="newsH" hidden><div class="note"><button class="nx" type="button" aria-label="Close">×</button><p class="now">NOW · SPICE LAB, NORTHWESTERN</p><h2 id="newsH">Real-time fall detection research</h2><p class="nt">I’m combining public fall datasets, including the ones behind state-of-the-art models, to train one real-time fall detector.</p><div class="nb"><button class="go" type="button">See my fall detection work</button><button class="later" type="button">Look around</button></div></div></div>
 <div id="sheet"><section id="panel" role="dialog" aria-modal="true" aria-label="Details"><div id="pgin"></div></section></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -396,16 +411,17 @@ const L=(h,t)=>`<a href="${h}" target="_blank" rel="noopener">${t}</a>`;
 const ITEMS=[
  {id:'fall-detection',cls:'i-stool',img:'stool',w:756,h:898,name:'Fall Detection',words:['Fall Detection','Pose and IMU'],col:'#c8302a',
   page:()=>`<div class="stickers">
+   <p class="nowstrip"><b>NOW</b>Researching real-time fall detection at SPICE Lab</p>
    <section class="sticker"><div class="st-head"><h2>Camera Pose</h2><p>Spots a fall in video</p></div>
    <div class="st-body"><div class="st-rows">
-    <div><b>HOW</b><span>Tracks 17 body joints, a CNN reads the motion</span></div>
-    <div><b>DATA</b><span>Trained on FallVision; tested on GMDCSA24, never seen in training</span></div>
+    <div><b>HOW</b><span>CNN reads 17 body joints</span></div>
+    <div><b>DATA</b><span>Trained on FallVision; tested on unseen GMDCSA24</span></div>
     <div><b>FIXED</b><span>A data leak faking 0.98 accuracy</span></div>
    </div>
-   <table class="st-tab"><caption>FallVision test set · 308 videos</caption><tr><th></th><th>Precision</th><th>Recall</th><th>F1</th></tr>
+   <table class="st-tab"><caption>FallVision · 308 test videos</caption><tr><th></th><th>Precision</th><th>Recall</th><th>F1</th></tr>
     <tr><td>Fall</td><td>0.86</td><td>0.90</td><td>0.88</td></tr><tr><td>No fall</td><td>0.92</td><td>0.89</td><td>0.90</td></tr></table>
    <div class="media cm" style="aspect-ratio:4/3;background:#fff"><img src="img/fall-cm.webp" width="720" height="540" alt="Confusion matrix on GMDCSA24, 160 videos: 60 of 79 falls caught, 15 false alarms out of 81 everyday activities"></div>
-   <p class="st-tag">Personal project · Summer 2026</p>
+   <p class="st-tag">Personal project, Summer 2026</p>
    <div class="links">${L('https://github.com/VioletLiu0620/fall-detection-multimodal','Code on GitHub')}</div></div></section>
    <section class="sticker"><div class="st-head"><h2>Phone Motion</h2><p>Spots a fall from phone sensors</p></div>
    <div class="st-body"><div class="st-rows">
@@ -473,10 +489,17 @@ ITEMS.forEach((it,i)=>{
 /* entrance: icons one after another, then the title, then the top line, tabs and slogan */
 const mags=[...document.querySelectorAll('.mag')],step=reduced0?0:230,t0=reduced0?0:150;
 let entered=false;
+/* one takeaway: after the tie, a note says what Violet is researching now; Esc, the backdrop, Look around or × close it */
+let newsWanted=false;const news=$('news');
+function showNews(){if(cur>=0||!news)return;news.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>news.classList.add('on')));setTimeout(()=>news.querySelector('.go').focus({preventScroll:true}),400)}
+function closeNews(){if(!news||news.hidden)return false;news.classList.remove('on');setTimeout(()=>{news.hidden=true},reduced0?0:350);return true}
+news&&news.addEventListener('click',e=>{if(e.target===news||e.target.closest('.nx,.later')){closeNews();return}
+  if(e.target.closest('.go')){closeNews();newsWanted=false;openPage(ITEMS.findIndex(x=>x.id==='fall-detection'))}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&news&&!news.hidden&&cur<0)closeNews()});
 function runEntrance(){if(entered)return;entered=true;
   mags.forEach((m,k)=>setTimeout(()=>{m.classList.add('in');setTimeout(()=>SFX.land(k),reduced0?0:560);setTimeout(()=>m.classList.add('ready'),reduced0?0:940)},t0+k*step));
   const iconsDone=reduced0?0:t0+(mags.length-1)*step+900;
-  setTimeout(()=>document.body.classList.add('t1'),iconsDone);setTimeout(()=>document.body.classList.add('t2'),iconsDone+(reduced0?0:450))}
+  setTimeout(()=>document.body.classList.add('t1'),iconsDone);if(newsWanted)setTimeout(showNews,iconsDone+(reduced0?0:900));setTimeout(()=>document.body.classList.add('t2'),iconsDone+(reduced0?0:450))}
 
 /* workflow diagram: click enlarges it to fill the window (same size as the page window, not full screen); click again or Esc shrinks it */
 function flowClose(){const b=document.querySelector('#panel .flowbig');if(!b)return false;b.remove();SFX.back();return true}
@@ -804,7 +827,7 @@ function tieShape(p){
 }
 const gate=$('gate');
 /* loading: a crayon tie gets tied while the page loads (at least 1.6 s); at 100% the tie is the button. Return visitors skip it. */
-function enterSite(sound){if(gate.dataset.done)return;gate.dataset.done=1;SFX.set(sound);sndShow();if(sound)SFX.drop();$('tie').classList.add('drop');$('pct').classList.add('drop');
+function enterSite(sound){if(gate.dataset.done)return;gate.dataset.done=1;newsWanted=true;SFX.set(sound);sndShow();if(sound)SFX.drop();$('tie').classList.add('drop');$('pct').classList.add('drop');
   setTimeout(()=>gate.classList.add('out'),reduced0?0:380);setTimeout(()=>gate.remove(),reduced0?0:850);setTimeout(runEntrance,reduced0?0:450);
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}
 if(start>=0){gate.remove();runEntrance();openPage(start)}
