@@ -86,8 +86,10 @@ body.t1 .title{opacity:1;transform:none}body.t2 .brand,body.t2 .nav{opacity:1;tr
 .slogan{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);text-align:center;color:var(--green);font-size:11.5px;line-height:1.7;width:min(760px,94vw);z-index:3}
 .slogan b{display:block;font-size:13.5px;letter-spacing:1px;margin-bottom:2px}
 @media (max-aspect-ratio:3/4){
-  .mag{--w:min(46vw,19vh)}.i-stool{--x:30%;--y:27%}.i-boba{--x:70%;--y:38%}
-  .i-plaque{--x:30%;--y:52%}.i-radio{--x:70%;--y:63%}.i-computer{--x:32%;--y:77%}
+  .mag{--w:min(40vw,15.5vh)}.i-stool{--x:30%;--y:31%}.i-boba{--x:70%;--y:41.5%}
+  .i-plaque{--x:30%;--y:52.5%}.i-radio{--x:70%;--y:63%}.i-computer{--x:31%;--y:73.5%}
+  .slogan{font-size:10.5px;line-height:1.55;bottom:14px}.slogan b{font-size:12px}
+  .nf .big .mapo{width:84px;height:84px;right:-6px;top:auto;bottom:16px}
   .top{grid-template-columns:1fr auto;row-gap:14px;padding:16px 18px}.title{grid-column:1/-1;grid-row:2}.brand{grid-row:1}.nav{grid-row:1;gap:16px}
 }
 
@@ -762,7 +764,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const o=smQ('
  if(o&&o.classList.contains('on')){smStamp(false);e.stopImmediatePropagation();e.preventDefault()}else if(s&&s.classList.contains('on')){smSheet(false);e.stopImmediatePropagation();e.preventDefault()}},true);
 
 /* every page fits its window: if the content is taller than the window (short screens), shrink it to fit instead of scrolling */
-function fitPage(){const g=$('pgin'),c=g&&g.firstElementChild;if(!c)return;c.style.zoom='';const r=g.clientHeight/g.scrollHeight;if(r<1)c.style.zoom=Math.max(.72,r-.005).toFixed(3)}
+function fitPage(){const g=$('pgin'),c=g&&g.firstElementChild;if(!c)return;c.style.zoom='';if(innerWidth<=820)return;const r=g.clientHeight/g.scrollHeight;if(r<1)c.style.zoom=Math.max(.72,r-.005).toFixed(3)}
 addEventListener('resize',()=>{if(document.body.classList.contains('open'))fitPage()});
 const start=ITEMS.findIndex(it=>it.id===location.hash.slice(1));
 /* loading screen: the tie gets tied while the page loads; clicking the finished tie turns sound on and drops it; a link straight to a project skips it */
