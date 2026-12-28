@@ -802,12 +802,10 @@ function tieShape(p){
 }
 const gate=$('gate');
 /* loading: a crayon tie gets tied while the page loads (at least 1.6 s); at 100% the tie is the button. Return visitors skip it. */
-function enterSite(sound){if(gate.dataset.done)return;gate.dataset.done=1;try{localStorage.setItem('vl-seen','1')}catch(e){}SFX.set(sound);sndShow();if(sound)SFX.drop();$('tie').classList.add('drop');$('pct').classList.add('drop');
+function enterSite(sound){if(gate.dataset.done)return;gate.dataset.done=1;SFX.set(sound);sndShow();if(sound)SFX.drop();$('tie').classList.add('drop');$('pct').classList.add('drop');
   setTimeout(()=>gate.classList.add('out'),reduced0?0:380);setTimeout(()=>gate.remove(),reduced0?0:850);setTimeout(runEntrance,reduced0?0:450);
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}
-let seen=false;try{seen=localStorage.getItem('vl-seen')==='1'}catch(e){}
 if(start>=0){gate.remove();runEntrance();openPage(start)}
-else if(seen){gate.dataset.done=1;gate.remove();sndShow();runEntrance()}
 else{
   const tieB=$('tie'),tsv=tieB.querySelector('svg'),pct=$('pct'),t0l=performance.now(),MIN=reduced0?300:1600;
   const draw=p=>{const t=tieShape(p);$('wUnder').setAttribute('d',t.wide);$('wOver').setAttribute('d',t.wide);$('wOver').setAttribute('opacity',t.front.toFixed(3));$('nEnd').setAttribute('d',t.narrow);$('knot').setAttribute('d',t.knot);$('knot').setAttribute('opacity',t.knotOp.toFixed(3));tsv.dataset.step=t.step};
