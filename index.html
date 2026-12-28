@@ -574,7 +574,7 @@ let cur=-1,lastFocus=null;
 function openPage(i){
   cur=i;const it=ITEMS[i];lastFocus=document.querySelector('.'+it.cls);  /* Safari does not focus a clicked button, so return focus to the icon itself */
   const r=document.querySelector('.'+it.cls).getBoundingClientRect();
-  const p=$('panel');$('pgin').innerHTML=it.page();p.setAttribute('aria-label',it.name);$('pgin').scrollTop=0;
+  const p=$('panel');$('pgin').innerHTML=it.page();p.setAttribute('aria-label',it.name);$('pgin').scrollTop=0;requestAnimationFrame(fitPage);
   p.style.transformOrigin=`${r.left+r.width/2-p.offsetLeft}px ${Math.min(r.top+r.height/2-p.offsetTop,p.offsetHeight)}px`;
   if(it.id==='square-meal')smInit();
   document.body.classList.add('open');history.replaceState(null,'','#'+it.id);$('close').focus();SFX.open();
@@ -761,6 +761,9 @@ document.addEventListener('click',e=>{const ph=smQ('ph');if(!ph||!e.target.close
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const o=smQ('smOv'),s=smQ('smSheet');
  if(o&&o.classList.contains('on')){smStamp(false);e.stopImmediatePropagation();e.preventDefault()}else if(s&&s.classList.contains('on')){smSheet(false);e.stopImmediatePropagation();e.preventDefault()}},true);
 
+/* every page fits its window: if the content is taller than the window (short screens), shrink it to fit instead of scrolling */
+function fitPage(){const g=$('pgin'),c=g&&g.firstElementChild;if(!c)return;c.style.zoom='';const r=g.clientHeight/g.scrollHeight;if(r<1)c.style.zoom=Math.max(.72,r-.005).toFixed(3)}
+addEventListener('resize',()=>{if(document.body.classList.contains('open'))fitPage()});
 const start=ITEMS.findIndex(it=>it.id===location.hash.slice(1));
 /* loading screen: the tie gets tied while the page loads; clicking the finished tie turns sound on and drops it; a link straight to a project skips it */
 /* TIE CORE: shape of the crayon tie at progress p (0..1). Pure function, shared by the page and the preview renderer. */
