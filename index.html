@@ -118,18 +118,23 @@ body.open #close{opacity:1;pointer-events:auto}
 /* chair sticker */
 #news{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(31,29,34,.16);opacity:0;transition:opacity .35s}
 #news[hidden]{display:none}#news.on{opacity:1}
-#news .note{position:relative;width:min(430px,88vw);background:#fffbf2;padding:28px 26px 22px;box-shadow:0 12px 32px rgba(0,0,0,.18);transform:rotate(-1.2deg) translateY(14px) scale(.97);transition:transform .5s cubic-bezier(.2,1.25,.4,1)}
+#news .note{position:relative;width:min(500px,90vw);max-height:92dvh;overflow:auto;background:#fffbf2;padding:28px 26px 22px;box-shadow:0 12px 32px rgba(0,0,0,.18);transform:rotate(-1.2deg) translateY(14px) scale(.97);transition:transform .5s cubic-bezier(.2,1.25,.4,1)}
 #news.on .note{transform:rotate(-1.2deg)}
 #news .note::before{content:"";position:absolute;left:50%;top:-12px;width:96px;height:26px;margin-left:-48px;background:#f2c230;filter:url(#waxfill);opacity:.85;transform:rotate(2deg)}
 #news .note::after{content:"";position:absolute;inset:5px;border:2.5px solid #c8302a;border-radius:3px;filter:url(#wax);opacity:.7;pointer-events:none}
 #news .now{margin:0 0 8px;color:#c8302a;font-size:11px;font-weight:700;letter-spacing:1.6px}
-#news h2{margin:0 0 10px;font-size:20px;line-height:1.3;color:var(--ink)}
-#news .nt{margin:0 0 18px;font-size:13.5px;line-height:1.65;color:#3b3836}
+#news h2{margin:0 0 12px;font-size:20px;line-height:1.3;color:var(--ink)}
+@media (max-width:520px){#news .note{padding:22px 18px 18px}#news h2{font-size:17px}#news .nt{font-size:12.5px}#news .nt2{font-size:11px;margin-bottom:12px}}
+#news .nt{margin:0 0 8px;font-size:13.5px;line-height:1.6;color:#3b3836}
+#news .nt2{margin:0 0 16px;font-size:12px;line-height:1.55;color:var(--soft)}
+#news .nv{margin:0 0 12px;position:relative;z-index:1}#news .nv video{display:block;width:100%;height:auto;aspect-ratio:1000/278;border-radius:4px;background:#000}
+#news .nvl{display:flex;font-size:11px;color:var(--soft);margin-top:4px}#news .nvl span{flex:1;text-align:center}
 #news .nb{display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:relative;z-index:1}
 #news .go{background:#c8302a;color:#fff;border-radius:999px;padding:9px 16px;font-size:13px}#news .go:hover{background:#a92520}
 #news .later{font-size:13px;color:var(--soft);border-bottom:1.5px solid transparent;padding:2px 0}#news .later:hover{border-color:var(--soft)}
 #news .nx{position:absolute;top:8px;right:10px;width:36px;height:36px;font-size:20px;color:var(--soft);z-index:1}
-.nowstrip{grid-column:1/-1;margin:0;font-size:13px;line-height:1.5;color:#3b3836}.nowstrip b{color:#c8302a;letter-spacing:1.4px;margin-right:8px}
+.nowstrip:hover{border-color:#c8302a}
+.nowstrip{grid-column:1/-1;justify-self:start;text-align:left;padding:0;border-bottom:1.5px solid transparent;margin:0;font-size:13px;line-height:1.5;color:#3b3836}.nowstrip b{color:#c8302a;letter-spacing:1.4px;margin-right:8px}
 .stickers{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-items:start;padding:var(--padv) var(--pad)}
 @media (max-width:760px){.stickers{grid-template-columns:1fr}}
 .sticker+.sticker{transform:rotate(.6deg)}
@@ -402,7 +407,7 @@ body.open #close{opacity:1;pointer-events:auto}
 <filter id="waxfill"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="9" result="t"/><feColorMatrix in="t" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -1.4 1.15" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="c"/><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="2" result="w"/><feDisplacementMap in="c" in2="w" scale="4"/></filter></svg>
 <div id="scrim"></div>
 <button id="close" aria-label="Close">×</button>
-<div id="news" role="dialog" aria-modal="true" aria-labelledby="newsH" hidden><div class="note"><button class="nx" type="button" aria-label="Close">×</button><p class="now">NOW · SPICE LAB, NORTHWESTERN</p><h2 id="newsH">Real-time fall detection research</h2><p class="nt">I’m combining public fall datasets, including the ones behind state-of-the-art models, to train one real-time fall detector.</p><div class="nb"><button class="go" type="button">See my fall detection work</button><button class="later" type="button">Look around</button></div></div></div>
+<div id="news" role="dialog" aria-modal="true" aria-labelledby="newsH" hidden><div class="note"><button class="nx" type="button" aria-label="Close">×</button><p class="now">NOW · PRIVACY IN FALL DETECTION</p><h2 id="newsH">Computing power isn’t the real barrier. Privacy is.</h2><div class="nv"><video src="img/rgb-flow.mp4" poster="img/rgb-flow-poster.webp" width="1000" height="278" muted loop playsinline preload="metadata" aria-label="My own test fall: the camera video on the left, the same fall as optical flow on the right, where only motion shows"></video><div class="nvl"><span>RGB video</span><span>Optical flow</span></div></div><p class="nt">I’m working on optical flow instead of RGB video: it keeps the fall and drops the face and the room.</p><p class="nt2">At SPICE Lab, I’m also combining public fall datasets to train one real-time fall detector.</p><div class="nb"><button class="go" type="button">See my fall detection work</button><button class="later" type="button">Look around</button></div></div></div>
 <div id="sheet"><section id="panel" role="dialog" aria-modal="true" aria-label="Details"><div id="pgin"></div></section></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -411,7 +416,7 @@ const L=(h,t)=>`<a href="${h}" target="_blank" rel="noopener">${t}</a>`;
 const ITEMS=[
  {id:'fall-detection',cls:'i-stool',img:'stool',w:756,h:898,name:'Fall Detection',words:['Fall Detection','Pose and IMU'],col:'#c8302a',
   page:()=>`<div class="stickers">
-   <p class="nowstrip"><b>NOW</b>Researching real-time fall detection at SPICE Lab</p>
+   <button class="nowstrip" type="button" data-news><b>NOW</b>Privacy-first fall detection with optical flow ↗</button>
    <section class="sticker"><div class="st-head"><h2>Camera Pose</h2><p>Spots a fall in video</p></div>
    <div class="st-body"><div class="st-rows">
     <div><b>HOW</b><span>CNN reads 17 body joints</span></div>
@@ -491,8 +496,9 @@ const mags=[...document.querySelectorAll('.mag')],step=reduced0?0:230,t0=reduced
 let entered=false;
 /* one takeaway: after the tie, a note says what Violet is researching now; Esc, the backdrop, Look around or × close it */
 let newsWanted=false;const news=$('news');
-function showNews(){if(cur>=0||!news)return;news.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>news.classList.add('on')));setTimeout(()=>news.querySelector('.go').focus({preventScroll:true}),400)}
-function closeNews(){if(!news||news.hidden)return false;news.classList.remove('on');setTimeout(()=>{news.hidden=true},reduced0?0:350);return true}
+function showNews(){if(cur>=0||!news)return;news.hidden=false;const nv=news.querySelector('video');if(nv){nv.currentTime=0;const pp=nv.play();pp&&pp.catch(()=>{})}requestAnimationFrame(()=>requestAnimationFrame(()=>news.classList.add('on')));setTimeout(()=>news.querySelector('.go').focus({preventScroll:true}),400)}
+function closeNews(){if(!news||news.hidden)return false;news.classList.remove('on');const nv=news.querySelector('video');nv&&nv.pause();setTimeout(()=>{news.hidden=true},reduced0?0:350);return true}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-news]');if(!b)return;e.preventDefault();closePage();setTimeout(showNews,reduced0?0:320)});
 news&&news.addEventListener('click',e=>{if(e.target===news||e.target.closest('.nx,.later')){closeNews();return}
   if(e.target.closest('.go')){closeNews();newsWanted=false;openPage(ITEMS.findIndex(x=>x.id==='fall-detection'))}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&news&&!news.hidden&&cur<0)closeNews()});
